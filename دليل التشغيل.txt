@@ -1,0 +1,37 @@
+منيو Location Drink: إزاي ترفعه وتربطه
+=========================================
+
+الملفات اللي هترفعها على GitHub (كلها جنب بعض، من غير فولدرات):
+index.html, config.js, sw.js, manifest.webmanifest, icon-192.png, icon-512.png, .nojekyll
+(الملف database.rules.json ده مش هيترفع، ده بيتحط في Firebase)
+
+الخطوة 1: ارفع الموقع
+- اعمل repo جديد على GitHub، مثلاً location_menu، وخليه Public.
+- Add file ← Upload files، وارفع الملفات اللي فوق، ودوس Commit changes.
+- Settings ← Pages ← Deploy from a branch ← main و/ (root) ← Save.
+- بعد دقيقتين افتح: https://اسم-حسابك.github.io/location_menu/
+  هيشتغل على طول "وضع تجربة" (الدخول admin / 123456 والتعديل على الموبايل ده بس).
+
+الخطوة 2: اعمل Firebase (عشان التعديل يظهر عند كل الناس)
+- console.firebase.google.com ← Create a project ← اسمه location-menu ← اقفل Analytics.
+- Build ← Realtime Database ← Create database ← Belgium ← Start in locked mode.
+- تبويب Rules: امسح اللي فيه، والصق محتوى database.rules.json، ودوس Publish.
+- انسخ رابط قاعدة البيانات (آخره firebasedatabase.app).
+- Build ← Authentication ← Get started ← Email/Password ← فعّل أول اختيار ← Save.
+- الترس ← Project settings ← Your apps ← علامة </> ← اكتب location ← Register app.
+  انسخ قيمة apiKey بس.
+
+الخطوة 3: اربط الموقع
+- افتح config.js على GitHub ← القلم (Edit) ← حط الرابط في dbUrl والمفتاح في apiKey ← Commit.
+  مثال:
+    dbUrl: "https://location-menu-xxxx-default-rtdb.europe-west1.firebasedatabase.app",
+    apiKey: "AIza...."
+
+الخطوة 4: اعمل الحساب الرئيسي (مرة واحدة بس)
+- افتح الموقع ودوس على علامة اللوكيشن اللي في كلمة LOCATION خمس مرات بسرعة.
+- دوس "أول مرة؟ اعمل الحساب الرئيسي"، واكتب اسم مستخدم وكلمة سر (6 على الأقل)، واكتبهم في ورقة.
+- أول ما تدخل دوس "حفظ ونشر" مرة، عشان المنيو كله يترفع على السحابة.
+  من هنا ورايح أي تعديل بيظهر عند كل اللي فاتحين المنيو.
+
+الدخول بعد كده: 5 دوسات على علامة اللوكيشن، أو زوّد #admin في آخر اللينك.
+QR للترابيزات: اعمل QR للينك الموقع من أي موقع QR مجاني واطبعه.
